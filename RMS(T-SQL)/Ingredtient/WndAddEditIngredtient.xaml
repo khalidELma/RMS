@@ -1,0 +1,223 @@
+﻿<Window x:Class="RMS_T_SQL_.Ingredtient.WndAddEditIngredtient"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Add/Edit Ingredient"
+        Height="685"
+        Width="430"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        >
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="LabelStyle">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="5,0,0,5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#0F172A" CornerRadius="28" Margin="15,15,15,10"
+            BorderBrush="#1E293B" BorderThickness="1">
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="INGREDIENT DETAILS"
+                           Foreground="#A7F3D0"
+                           FontSize="18"
+                           FontWeight="ExtraBold"
+                           HorizontalAlignment="Center"/>
+
+                <Button Content="✕"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Right"
+                        Foreground="#94A3B8"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Width="25"
+                        Height="25"
+                        Click="btnClose_Click"/>
+            </Grid>
+
+            <!-- BODY -->
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Hidden">
+
+                <StackPanel>
+
+                    <Border Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            BorderBrush="#10B981"
+                            BorderThickness="2"
+                            Margin="0,0,0,8"
+                            Background="#1E293B"
+                            ClipToBounds="True"
+                            HorizontalAlignment="Center">
+
+                        <Image x:Name="imgSelected"
+                               Stretch="UniformToFill"/>
+                    </Border>
+
+                    <TextBlock HorizontalAlignment="Center"
+                               Margin="0,0,0,20">
+                        <Hyperlink Foreground="#3B82F6"
+                                   FontSize="11"
+                                   Cursor="Hand"
+                                   Click="btnUploadImage_Click">
+                            Upload Photo
+                        </Hyperlink>
+                    </TextBlock>
+
+                    <StackPanel>
+
+                        <TextBlock Text="INGREDIENT ID"
+                                   Style="{StaticResource LabelStyle}"/>
+
+                        <Border Background="#1E293B"
+                                Padding="12,10"
+                                CornerRadius="8"
+                                Margin="0,0,0,15">
+
+                            <TextBlock x:Name="lblIngredientsID"
+                                       Text="[AUTO-GENERATED]"
+                                       Foreground="#64748B"
+                                       FontWeight="Bold"/>
+                        </Border>
+
+                        <TextBlock Text="INGREDIENT NAME"
+                                   Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtIngredientsName"/>
+
+                        <TextBlock Text="CATEGORY"
+                                   Style="{StaticResource LabelStyle}"/>
+                        <ComboBox x:Name="cbCategoryID"
+                                  Height="29"
+                                  Margin="0,0,0,15"
+                                  Background="#1E293B"
+                                  BorderBrush="#334155"/>
+
+                        <!-- Quantity + Unit -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0"
+                                        Margin="0,0,10,0">
+                                <TextBlock Text="QUANTITY"
+                                           Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="txtQuantity"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="UNIT"
+                                           Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="txtUnit"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Price + Expiration -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0"
+                                        Margin="0,0,10,0">
+                                <TextBlock Text="PURCHASE PRICE"
+                                           Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="txtPurchasePrice"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,3,0,-3">
+                                <TextBlock Text="EXPIRATION DATE"
+                                           Style="{StaticResource LabelStyle}"/>
+                                <DatePicker x:Name="dpExpirationDate"
+                                            Height="27"
+                                            Margin="0,0,0,12"
+                                            FontSize="14"/>
+                            </StackPanel>
+                        </Grid>
+
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- FOOTER -->
+            <UniformGrid Grid.Row="2"
+                         Columns="2"
+                         Margin="0,15,0,0">
+
+                <Button Content="Discard"
+                        Height="42"
+                        Margin="5"
+                        Background="#334155"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Cursor="Hand"
+                        Click="btnCancel_Click">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="10">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Content="Save Changes"
+                        Height="42"
+                        Margin="5"
+                        Background="#10B981"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Cursor="Hand"
+                        Click="btnSave_Click">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="10">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </UniformGrid>
+
+        </Grid>
+    </Border>
+</Window>
