@@ -1,0 +1,10 @@
+﻿<Window
+      
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Menue="clr-namespace:RMS_T_SQL_.Menue" xmlns:Tables="clr-namespace:RMS_T_SQL_.Tables" x:Class="RMS_T_SQL_.MainWindow"
+      
+        Title="Restaurant Floor Plan" Height="770" Width="1335"
+        Background="#F4F7F6" WindowStartupLocation="CenterScreen">
+    <Grid/>
+</Window>

@@ -1,0 +1,223 @@
+﻿<Window x:Class="RMS_T_SQL_.Users.WnAddEditUser"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:People="clr-namespace:RMS_T_SQL_.People"
+        Title="Manage User" 
+        Height="680" Width="460" 
+        Background="#FF0F172A" 
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" Loaded="Window_Loaded">
+    <Window.Resources>
+        <SolidColorBrush x:Key="NeonCyan" Color="#22D3EE"/>
+        <SolidColorBrush x:Key="TileBg" Color="#161D2F"/>
+
+        <Style x:Key="ModernInput" TargetType="TextBox">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Grid>
+                            <Border BorderBrush="#E11D48" BorderThickness="1.5" CornerRadius="8">
+                                <AdornedElementPlaceholder x:Name="textBoxPart"/>
+                            </Border>
+
+                            <TextBlock Text="" 
+                               FontFamily="Segoe MDL2 Assets" 
+                               Foreground="#E11D48" 
+                               FontSize="14" 
+                               VerticalAlignment="Center" 
+                               HorizontalAlignment="Right" 
+                               Margin="0,0,10,0"
+                               ToolTip="{Binding [0].ErrorContent}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20,20,20,19">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="25*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="62"/>
+            <RowDefinition/>
+            <RowDefinition Height="46.117"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20" Grid.ColumnSpan="2">
+            <TextBlock x:Name="lblTitle" Text="ADD NEW USER" Foreground="#A7F3D0" FontSize="24" FontWeight="ExtraBold" Height="29"/>
+            <Border Height="3" Background="{StaticResource NeonCyan}" Width="60" HorizontalAlignment="Left" Margin="0,10,0,0" CornerRadius="2"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,5" Grid.ColumnSpan="2">
+            <Grid x:Name="Step1_SelectPerson" Visibility="Visible">
+                <People:Uc_PersonCardWithFilter x:Name="uc_PersonCardWithFilter" HorizontalAlignment="Center"  VerticalAlignment="Center" Height="510" Width="417"/>
+            </Grid>
+            <Grid x:Name="Step2_UserDetails" Visibility="Collapsed">
+                <Border Background="#FF1E293B" CornerRadius="25" Padding="25" BorderBrush="#1E293B" BorderThickness="1.5">
+                    <StackPanel>
+                        <TextBlock Text="ACCOUNT CONFIGURATION" Foreground="{StaticResource NeonCyan}" 
+                                   FontSize="14" FontWeight="Bold" Margin="0,0,0,25"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="User ID" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtUserID" Text="[Auto-Generated]" IsReadOnly="True" Style="{StaticResource ModernInput}" Opacity="0.5" Margin="0,0,0,15"/>
+
+                                <!-- Username -->
+                                <TextBlock Text="Username"
+           Foreground="#94A3B8"
+           FontSize="10"
+           FontWeight="Bold"
+           Margin="0,0,0,5"/>
+
+                                <TextBox x:Name="txtUserName"
+         Style="{StaticResource ModernInput}"
+         Height="36"
+         Margin="0,0,0,15"/>
+
+
+                                <!-- Password -->
+                                <TextBlock Text="Password"
+           Foreground="#94A3B8"
+           FontSize="10"
+           FontWeight="Bold"
+           Margin="0,0,0,5"/>
+
+                                <PasswordBox x:Name="txtPassword"
+             Height="36"
+             Background="#1E293B"
+             Foreground="White"
+             Padding="8"
+             VerticalContentAlignment="Center"
+             Margin="0,0,0,15"/>
+
+
+                                <!-- Confirm Password -->
+                                <TextBlock Text="Confirm Password"
+           Foreground="#94A3B8"
+           FontSize="10"
+           FontWeight="Bold"
+           Margin="0,0,0,5"/>
+
+                                <PasswordBox x:Name="txtConfirmPassword"
+             Height="36"
+             Background="#1E293B"
+             Foreground="White"
+             Padding="8"
+             VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top">
+                                <TextBlock Text="PROFILE PHOTO" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,8" HorizontalAlignment="Center"/>
+
+                                <Border Width="110" Height="110" 
+            CornerRadius="55" 
+            BorderBrush="{StaticResource NeonCyan}" 
+            BorderThickness="2" 
+            Padding="3"
+            Background="Transparent">
+
+                                    <Grid>
+                                        <Ellipse x:Name="ellipseUserImage" Width="100" Height="100">
+                                            <Ellipse.Fill>
+                                                <ImageBrush x:Name="imgBrush" 
+                                ImageSource="{Binding ElementName=imgUser, Path=Source}"
+                                Stretch="UniformToFill" 
+                                RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+
+                                        <Image x:Name="imgUser" Visibility="Collapsed"/>
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Margin="0,10,0,0" HorizontalAlignment="Center">
+        <Hyperlink x:Name="lnkUploadImage" Foreground="{StaticResource NeonCyan}" TextDecorations="None" FontSize="10" Click="UploadImage_Click">
+            <Run Text="&#xE114;" FontFamily="Segoe MDL2 Assets"/>
+            <Run Text="  Change Photo"/> 
+        </Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator Background="#1E293B" Margin="0,20"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="System Role" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="cbRoles" Height="30" Background="#1E293B" FontSize="14" Foreground="Black">
+                                    <ComboBoxItem Content="Admin" IsSelected="True"/>
+                                    <ComboBoxItem Content="Cashier"/>
+                                    <ComboBoxItem Content="Manager"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="10,0,0,5">
+                                <CheckBox x:Name="chkIsActive" Content="Grant Access (Active)" Foreground="White" FontSize="12" IsChecked="True"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,11,0,0" Grid.ColumnSpan="2">
+            <Button x:Name="btnBack" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" Visibility="Collapsed" Click="btnBack_Click" >
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource NeonCyan}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Back to Selection" Foreground="White" VerticalAlignment="Center" FontSize="12"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="btnNext" HorizontalAlignment="Left" Width="120" Cursor="Hand" Click="btnNext_Click" Margin="275,1,0,0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{StaticResource NeonCyan}" CornerRadius="12">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Next step ->" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Button x:Name="btnSave" HorizontalAlignment="Right" Width="120" Height="35" Cursor="Hand" Visibility="Collapsed" Click="btnSave_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#10B981" CornerRadius="12">
+                            <TextBlock Text="FINISH &amp; SAVE" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Grid>
+</Window>

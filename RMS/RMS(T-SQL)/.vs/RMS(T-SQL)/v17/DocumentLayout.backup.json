@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CE6FF3CB-F6A7-4313-B1EB-997498737744}|RMS(T-SQL).csproj|c:\\users\\khali\\source\\repos\\rms(t-sql)\\waiter\\waiterlist.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{CE6FF3CB-F6A7-4313-B1EB-997498737744}|RMS(T-SQL).csproj|solutionrelative:waiter\\waiterlist.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE6FF3CB-F6A7-4313-B1EB-997498737744}|RMS(T-SQL).csproj|c:\\users\\khali\\source\\repos\\rms(t-sql)\\waiter\\waiterlist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{CE6FF3CB-F6A7-4313-B1EB-997498737744}|RMS(T-SQL).csproj|solutionrelative:waiter\\waiterlist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE6FF3CB-F6A7-4313-B1EB-997498737744}|RMS(T-SQL).csproj|c:\\users\\khali\\source\\repos\\rms(t-sql)\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{CE6FF3CB-F6A7-4313-B1EB-997498737744}|RMS(T-SQL).csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 13,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:22:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:23:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:24:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:25:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:27:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:28:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:31:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:41:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\App.xaml",
+              "RelativeDocumentMoniker": "App.xaml",
+              "ToolTip": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\App.xaml",
+              "RelativeToolTip": "App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-03T00:34:40.358Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WaiterList.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\Waiter\\WaiterList.xaml.cs",
+              "RelativeDocumentMoniker": "Waiter\\WaiterList.xaml.cs",
+              "ToolTip": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\Waiter\\WaiterList.xaml.cs*",
+              "RelativeToolTip": "Waiter\\WaiterList.xaml.cs*",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAzwDcAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T00:00:07.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "WaiterList.xaml",
+              "DocumentMoniker": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\Waiter\\WaiterList.xaml",
+              "RelativeDocumentMoniker": "Waiter\\WaiterList.xaml",
+              "ToolTip": "C:\\Users\\khali\\source\\repos\\RMS(T-SQL)\\Waiter\\WaiterList.xaml",
+              "RelativeToolTip": "Waiter\\WaiterList.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-22T01:13:57.955Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+﻿<Window x:Class="RMS_T_SQL_.People._AddEditPerson"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Width="850" 
+        Height="515"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryAccent" Color="#10B981"/>
+        <SolidColorBrush x:Key="BgDark" Color="#0F172A"/>
+        <SolidColorBrush x:Key="CardBg" Color="#1E293B"/>
+        <SolidColorBrush x:Key="InputBg" Color="#334155"/>
+        <SolidColorBrush x:Key="TextMain" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#94A3B8"/>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource InputBg}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="BorderBrush" Value="#475569"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8,30,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SelectionBrush" Value="{StaticResource PrimaryAccent}"/>
+
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Grid>
+                            <Border BorderBrush="#E11D48" BorderThickness="1.5" CornerRadius="8">
+                                <AdornedElementPlaceholder x:Name="textBoxPart"/>
+                            </Border>
+
+                            <TextBlock Text="" 
+                               FontFamily="Segoe MDL2 Assets" 
+                               Foreground="#E11D48" 
+                               FontSize="14" 
+                               VerticalAlignment="Center" 
+                               HorizontalAlignment="Right" 
+                               Margin="0,0,10,0"
+                               ToolTip="{Binding [0].ErrorContent}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="8"/>
+                </Style>
+            </Style.Resources>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryAccent}"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryAccent}"/>
+                    <Setter Property="BorderThickness" Value="1.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryAccent}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10" Cursor="Hand">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BgDark}" CornerRadius="25" BorderBrush="#334155" BorderThickness="1.5" Loaded="Border_Loaded">
+        <Grid Margin="20,20,20,8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" CornerRadius="25,25,0,0" Background="{StaticResource BgDark}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock x:Name="LbTitle" Text="Edit Profile" Foreground="{StaticResource TextMain}" FontSize="20" FontWeight="ExtraBold" />
+                        <TextBlock Text="Update personal information and identity details" Foreground="{StaticResource TextMuted}" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Button x:Name="btnClose" Content="" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{StaticResource TextMuted}" 
+                HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" BorderThickness="0" Width="35" Height="25" Click="CloseWindow_Click"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="0,0,0,28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{StaticResource CardBg}" CornerRadius="15" Padding="15" Margin="0,10,15,0">
+                    <StackPanel Margin="0,6,0,-6">
+                        <Grid HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0">
+                            <Border Width="110" Height="110" 
+            CornerRadius="55" 
+            BorderThickness="3" 
+            BorderBrush="{StaticResource PrimaryAccent}">
+
+                                <Border CornerRadius="55">
+                                    <Border.Background>
+                                        <ImageBrush x:Name="imgPerson" 
+                            ImageSource="/Icons/Male-96.png" 
+                            Stretch="UniformToFill" 
+                            AlignmentX="Center" 
+                            AlignmentY="Center"/>
+                                    </Border.Background>
+                                </Border>
+                            </Border>
+
+                            <Button VerticalAlignment="Bottom" HorizontalAlignment="Right" 
+            Width="32" Height="32" 
+            Style="{StaticResource ModernButton}" 
+            Click="Button_Click_1"
+            Margin="0,0,2,2">
+                                <TextBlock Text="" FontFamily="Segoe MDL2 Assets" FontSize="12"/>
+                            </Button>
+                        </Grid>
+                        <TextBlock x:Name="txtRemoveImage" HorizontalAlignment="Center" Margin="0,8,0,0">
+                             <Hyperlink x:Name="lnkRemoveImage" FontSize="11" TextDecorations="None">
+                                 <Run Text="Remove" FontFamily="Segoe MDL2 Assets"/>
+                             </Hyperlink>
+                        </TextBlock>
+                        <TextBlock x:Name="lblPersonID" Text="ID: #10024" Foreground="{StaticResource TextMuted}" 
+                                   HorizontalAlignment="Center" Margin="0,15,0,0" FontWeight="SemiBold" FontSize="12"/>
+                        <Separator Background="#334155" Margin="0,15" Opacity="0.5"/>
+                        <TextBlock Text="Account Status" Foreground="{StaticResource TextMuted}" FontSize="10" Margin="0,0,0,8"/>
+                        <Border Background="#10B981" Opacity="0.2" CornerRadius="5" HorizontalAlignment="Left" Padding="6,3">
+                            <TextBlock Text="ACTIVE" Foreground="#10B981" FontSize="9" FontWeight="Bold"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Margin="5,0,5,0">
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Foreground="{StaticResource TextMuted}" Margin="5,0,0,5" FontSize="11" Text="First Name"/>
+                                <TextBox x:Name="txtFiratName" 
+                     Text="{Binding FirstName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                     LostFocus="FirstName_LostFocus"/>
+
+                                <TextBlock Text="National No" Foreground="{StaticResource TextMuted}" Margin="5,8,0,5" FontSize="11"/>
+                                <TextBox x:Name="txtNationalNo" 
+                     Text="{Binding NationalNo, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                     LostFocus="NationalNo_LostFocus"/>
+
+                                <TextBlock Text="Phone Number" Foreground="{StaticResource TextMuted}" Margin="5,8,0,5" FontSize="11"/>
+                                <TextBox x:Name="txtPhone" 
+                     Text="{Binding Phone, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                     LostFocus="Phone_LostFocus"/>
+
+                                <TextBlock Text="Date of Birth" Foreground="{StaticResource TextMuted}" Margin="5,8,0,5" FontSize="11"/>
+                                <DatePicker x:Name="dpDateOfBirth" Height="31" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,0,0">
+                                <TextBlock Text="Last Name" Foreground="{StaticResource TextMuted}" Margin="5,0,0,5" FontSize="11"/>
+                                <TextBox x:Name="txtLastName" 
+                     Text="{Binding LastName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                     LostFocus="LastName_LostFocus"/>
+
+                                <TextBlock Text="Email Address" Foreground="{StaticResource TextMuted}" Margin="5,8,0,5" FontSize="11"/>
+                                <TextBox x:Name="txtEmail" 
+                     Text="{Binding Email, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                     LostFocus="Email_LostFocus"/>
+
+                                <TextBlock Text="Gender" Foreground="{StaticResource TextMuted}" Margin="5,8,0,5" FontSize="11"/>
+                                <ComboBox x:Name="cbGender" Height="34" Background="{StaticResource InputBg}" FontSize="18">
+                                    <ComboBoxItem Content="Male" IsSelected="True"/>
+                                    <ComboBoxItem Content="Female"/>
+                                </ComboBox>
+
+                                <TextBlock Text="Nationality" Foreground="{StaticResource TextMuted}" Margin="5,8,0,5" FontSize="11"/>
+                                <ComboBox x:Name="CbCountries" Height="32" FontSize="14"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <TextBlock Text="Physical Address" Foreground="{StaticResource TextMuted}" Margin="5,12,0,5" FontSize="11"/>
+                        <TextBox x:Name="txtAddress" Height="60" TextWrapping="Wrap" VerticalContentAlignment="Top"
+             Text="{Binding Address, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+             LostFocus="Address_LostFocus"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                <Button Content="Discard" Width="100" Height="40" Background="Transparent" 
+                        Foreground="{StaticResource TextMuted}" BorderThickness="0" Margin="0,0,10,0" Click="Button_Click" />
+                <Button Content="Save Information" Width="150" Height="40" Style="{StaticResource ModernButton}" Click="butSave_Click_1">
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="#10B981" Opacity="0.3" ShadowDepth="1"/>
+                    </Button.Effect>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

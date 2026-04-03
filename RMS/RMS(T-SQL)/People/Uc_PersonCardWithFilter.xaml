@@ -1,0 +1,131 @@
+﻿<UserControl x:Class="RMS_T_SQL_.People.Uc_PersonCardWithFilter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RMS_T_SQL_.People"
+             mc:Ignorable="d" 
+             Width="415" Height="510" Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="MainDark" Color="#0B0F19"/>
+        <SolidColorBrush x:Key="TileBg" Color="#161D2F"/>
+        <SolidColorBrush x:Key="NeonCyan" Color="#22D3EE"/>
+        <SolidColorBrush x:Key="SoftGhost" Color="#94A3B8"/>
+
+        <Style x:Key="CompactSearchBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="txtBorder" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="1" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="txtBorder" Property="BorderBrush" Value="{StaticResource NeonCyan}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CyberButtonStyle" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="1.2" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#22D3EE"/>
+                                <Setter Property="Foreground" Value="#0B0F19"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="15*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="197*"/>
+            <RowDefinition Height="10*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="2,0,0,2" Grid.ColumnSpan="2">
+            <TextBlock Text="Filter By" Foreground="White" Height="15" />
+        </StackPanel>
+
+        <Border x:Name="boFilter" Background="#FF1E293B" 
+                CornerRadius="12" Padding="8" Margin="0,15,0,13"
+                BorderBrush="#1E293B" BorderThickness="1" Grid.ColumnSpan="2" Grid.RowSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="35"/>
+                    <ColumnDefinition Width="35"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <ComboBox x:Name="cbFilterBy" Width="90" Height="28" FontSize="16"
+                              Background="#0B0F19" Foreground="Black" BorderThickness="0">
+                        <ComboBoxItem Content="PersonID" IsSelected="True"/>
+                        <ComboBoxItem Content="National.No"/>
+                       
+                    </ComboBox>
+                </StackPanel>
+
+                <TextBox x:Name="txtFilterValue" Grid.Column="1" Height="30" 
+                         VerticalAlignment="Bottom"
+                         Style="{StaticResource CompactSearchBox}"/>
+
+                <Button  x:Name="btnFindPerson" Grid.Column="2" Width="30" Margin="5,0,0,0"
+                        Style="{StaticResource CyberButtonStyle}" 
+                        Background="Transparent" Foreground="{DynamicResource NeonCyan}" BorderBrush="{DynamicResource NeonCyan}" Click="btnFindPerson_Click" Height="30" VerticalAlignment="Bottom">
+                    <TextBlock Text="" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                </Button>
+
+                <Button x:Name="btnAddPerson" Grid.Column="3" Width="30" Height="30" Margin="4,0,0,0"
+                        VerticalAlignment="Bottom"
+                        Style="{StaticResource CyberButtonStyle}"
+                        Background="{StaticResource NeonCyan}" Foreground="{StaticResource MainDark}" BorderBrush="{StaticResource NeonCyan}" Click="btnAddPerson_Click">
+                    <TextBlock Text="" FontFamily="Segoe MDL2 Assets" FontSize="14" FontWeight="Bold"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <GroupBox Grid.Row="1" 
+          Header="   PERSON DETAILS" 
+          Foreground="White" 
+          FontSize="10" 
+          FontWeight="Bold" 
+          BorderBrush="Transparent" 
+          BorderThickness="0" 
+          Padding="0" Margin="-10,18,-20,-5" Grid.ColumnSpan="2" Grid.RowSpan="3">
+
+            <local:PersonCardControl x:Name="personCard" Margin="10,0,9,0" Height="405"/>
+
+        </GroupBox>
+
+    </Grid>
+</UserControl>

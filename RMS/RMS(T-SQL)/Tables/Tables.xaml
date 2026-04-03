@@ -1,0 +1,479 @@
+﻿<Window x:Class="RMS_T_SQL_.Tables.Tables"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" 
+        Title="Tables Management"
+        WindowStartupLocation="Manual"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        
+        Background="#F8FAFB">
+<Window.Resources>
+        <Style x:Key="SideTableButtonStyle" TargetType="Border">
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="#E5E5E5"/>
+            <Setter Property="Margin" Value="4"/>
+        </Style>
+
+        <Style x:Key="TopActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12" BorderBrush="#EEEEEE" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TableButtonStyle" TargetType="Button">
+            <Setter Property="MinWidth" Value="80"/>
+            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="UseLayoutRounding" Value="True"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                        Background="{TemplateBinding Background}" 
+                        CornerRadius="8" 
+                        BorderThickness="1.2"
+                        BorderBrush="#33FFFFFF"
+                        SnapsToDevicePixels="True">
+
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center"
+                                      Margin="{TemplateBinding Padding}"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D382EB"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/Tables/ChatGPT Image Mar 14, 2026, 03_33_53 PM.png"/>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0" Margin="20">
+
+            <Border DockPanel.Dock="Top" CornerRadius="20" Padding="10" Margin="0,0,0,20" Height="70" Background="#FFCBE5D3">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.05"/>
+                </Border.Effect>
+                <Grid HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="All table" Style="{StaticResource TopActionButtonStyle}" Background="#FF5722" Foreground="White" Width="107" Height="29"/>
+                        <Button Content="Reservation" Style="{StaticResource TopActionButtonStyle}" Width="100"/>
+                        <Button Content="Running order" Style="{StaticResource TopActionButtonStyle}" Width="110"/>
+
+                        <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="20,10"/>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="15" Height="13" Fill="#A349A4" Margin="10,0,5,0"/>
+                            <TextBlock Text="Available" FontSize="16" Foreground="Black" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                            <Ellipse Width="15" Height="13" Fill="#FF9F00" Margin="15,0,5,0"/>
+                            <TextBlock Text="Reserved" FontSize="16" Foreground="Black" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                            <Ellipse Width="15" Height="13" Fill="#00FF66" Margin="15,0,5,0"/>
+                            <TextBlock Text="Billed" FontSize="16" Foreground="Black" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                            <Ellipse Width="15" Height="13" Fill="#FFFF00" Margin="15,0,5,0"/>
+                            <TextBlock Text="Soon" FontSize="16" Foreground="Black" VerticalAlignment="Center" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10" Margin="-30,25,30,-25">
+                    <UniformGrid x:Name="MyUniformGrid"  Columns="5" HorizontalAlignment="Center">
+
+                        <Grid x:Name="Table01" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-01" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table02" Margin="10" Width="150" Height="130">
+                            <Ellipse x:Name="Chair1" Width="22" Height="22" Fill="Green" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                            <Ellipse x:Name="Chair2" Width="22" Height="22" Fill="Green" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                            <Ellipse x:Name="Chair3" Width="22" Height="22" Fill="Green" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse x:Name="Chair4" Width="22" Height="22" Fill="Green" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+
+                            <Border Background="#444444" CornerRadius="8" Width="80" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-02" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table03" Margin="10" Width="170" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="137,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="100" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-03" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table04" Width="190" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="158,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="10" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0" Margin="25,38,32,38">
+                                <TextBlock Text="T-04" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table05" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-05" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid x:Name="Table06" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-06" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table07" Margin="10" Width="150" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="80" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-07" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table08" Margin="10" Width="170" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#FF9F00" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#FF9F00" Margin="4,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#FF9F00" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#FF9F00" Margin="4,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#FF9F00" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#FF9F00" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="138,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="100" Height="55" BorderBrush="#FF9F00" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-08" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table09" Width="190" Height="130">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="43*"/>
+                                <RowDefinition Height="22*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,17,0,0" Grid.Row="1">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6,54,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="158,54,0,0"/>
+                            <Border Background="#444444" CornerRadius="10" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0" Margin="28,38,32,37" Grid.RowSpan="2">
+                                <TextBlock Text="T-09" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table10" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-10" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid x:Name="Table11" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-11" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table12" Margin="10" Width="150" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="80" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-12" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table13" Margin="10" Width="170" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="138,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="100" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-13" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table14" Width="190" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="158,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="10" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0" Margin="28,38,32,37">
+                                <TextBlock Text="T-14" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table15" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-15" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid x:Name="Table16" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-16" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table17" Margin="10" Width="150" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="80" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-17" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table18" Margin="10" Width="170" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="4,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="138,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="8" Width="100" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-18" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table19" Width="190" Height="130">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                                <Ellipse Width="22" Height="22" Fill="#A349A4" Margin="3,0"/>
+                            </StackPanel>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#A349A4" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="158,0,0,0"/>
+                            <Border Background="#444444" CornerRadius="10" Height="55" BorderBrush="#A349A4" BorderThickness="4,0,0,0" Margin="25,38,32,38">
+                                <TextBlock Text="T-19" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="Table20" Margin="10" Width="130" Height="130">
+                            <Ellipse Width="22" Height="22" Fill="#FF9F00" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <Ellipse Width="22" Height="22" Fill="#FF9F00" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <Border Background="#444444" CornerRadius="6" Width="60" Height="60" BorderBrush="#FF9F00" BorderThickness="4,0,0,0">
+                                <TextBlock Text="T-20" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </Grid>
+        </DockPanel>
+
+        <Border Grid.Column="1" Margin="10,20,20,20" CornerRadius="30">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#1A1A1A" Offset="1"/>
+                    <GradientStop Color="#F0F0F0" Offset="0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" ShadowDepth="8" Opacity="0.12"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0" Height="60" Margin="40,20,40,10">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="White" CornerRadius="20" BorderBrush="#EEE" BorderThickness="1">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="15" ShadowDepth="5" Opacity="0.1"/>
+                                </Border.Effect>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="🛒" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Confirm Reservation" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20,10">
+                    <Border Background="#FDF2E9" Width="50" Height="50" CornerRadius="15">
+                        <TextBlock Text="🪑" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="15,0">
+                        <TextBlock Text="Table Selection" FontWeight="Bold" FontSize="18" Foreground="#333"/>
+                        <TextBlock x:Name="txtSelectedTable" Text="Please select a table..." Foreground="Red" FontSize="13"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Row="2" Background="White" Margin="20,10,20,10" CornerRadius="20" Padding="15">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.05"/>
+                    </Border.Effect>
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="5">
+                            <TextBlock Text="Chairs" Foreground="#FF1D1C1C" FontSize="11" Margin="5,0,0,5"/>
+                            <ComboBox x:Name="comboChairs" Height="29" BorderThickness="0,0,0,1" Background="Black" FontSize="16" SelectedIndex="0" >
+                                <ComboBoxItem Content="1 Chairs" Tag="1"/>
+                                <ComboBoxItem Content="2 Chairs" Tag="2"/>
+                                <ComboBoxItem Content="3 Chairs" Tag="3"/>
+                                <ComboBoxItem Content="4 Chairs" Tag="4"/>
+                                <ComboBoxItem Content="5 Chairs" Tag="5"/>
+                                <ComboBoxItem Content="6 Chairs" Tag="6"/>
+                                <ComboBoxItem Content="7 Chairs" Tag="7"/>
+                                <ComboBoxItem Content="8 Chairs" Tag="8"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="5">
+                            <TextBlock Text="Duration" Foreground="#FF1D1C1C" FontSize="11" Margin="5,0,0,5"/>
+                            <ComboBox x:Name="comboDuration" Height="29" BorderThickness="0,0,0,1" Background="Black" FontSize="16">
+                                <ComboBoxItem Content="5 min" IsSelected="True"/>
+                                <ComboBoxItem Content="10 min"/>
+                                <ComboBoxItem Content="15 min"/>
+                                <ComboBoxItem Content="20 min"/>
+                                <ComboBoxItem Content="25 min"/>
+                                <ComboBoxItem Content="30 min"/>
+                                <ComboBoxItem Content="Special Event"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </UniformGrid>
+                </Border>
+
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Hidden" Margin="10,0,10,20">
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                        <Button Content="T-01" Tag="Table01" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#4CAF50"/>
+                        <Button Content="T-02" Tag="Table02" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#4CAF50"/>
+
+                        <Button Content="T-03" Tag="Table03" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#C65CE7"/>
+                        <Button Content="T-04" Tag="Table04" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#C65CE7"/>
+
+                        <Button Content="T-05" Tag="Table05" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#FF9800"/>
+                        <Button Content="T-06" Tag="Table06" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#FF9800"/>
+
+                        <Button Content="T-07" Tag="Table07" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#E91E63"/>
+                        <Button Content="T-08" Tag="Table08" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#E91E63"/>
+
+
+                        <Button Content="T-09" Tag="Table09" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#4CAF50"/>
+                        <Button Content="T-10" Tag="Table10" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#4CAF50"/>
+
+                        <Button Content="T-11" Tag="Table11" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#C65CE7"/>
+                        <Button Content="T-12" Tag="Table12" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#C65CE7"/>
+
+                        <Button Content="T-13" Tag="Table13" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#FF9800"/>
+                        <Button Content="T-14" Tag="Table14" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#FF9800"/>
+
+                        <Button Content="T-15" Tag="Table15" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#E91E63"/>
+                        <Button Content="T-16" Tag="Table16" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#E91E63"/>
+
+                        <Button Content="T-17" Tag="Table17" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#4CAF50"/>
+                        <Button Content="T-18" Tag="Table18" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#4CAF50"/>
+
+                        <Button Content="T-19" Tag="Table19" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#C65CE7"/>
+                        <Button Content="T-20" Tag="Table20" Click="GeneralButton_Click" Style="{StaticResource TableButtonStyle}" Background="#C65CE7"/>
+
+
+                    </WrapPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
