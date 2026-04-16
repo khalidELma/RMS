@@ -1,4 +1,0 @@
-﻿[*.cs]
-
-# CS0105: Using directive appeared previously in this namespace
-dotnet_diagnostic.CS0105.severity = none
